@@ -14,7 +14,9 @@ ENTRY = "Lavender Laundry at Golden Hour — an original 100g eau de parfum insp
 
 def main() -> None:
     """Print the entry and save it for the grader."""
-    assert ENTRY and len(ENTRY.split()) <= 300, "entry must be at most 300 words"
+    words = len(ENTRY.split())
+    assert ENTRY and words <= 300, f"entry must be at most 300 words, got {words}"
+    assert "100.0g" in ENTRY, "batch total must be stated"
     print(ENTRY)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     try:
