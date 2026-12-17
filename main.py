@@ -23,6 +23,7 @@ def main() -> None:
         output_dir.mkdir(parents=True, exist_ok=True)
         (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
     except OSError:
+        # Read-only output dir (local run): keep the file beside the caller.
         Path("entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
